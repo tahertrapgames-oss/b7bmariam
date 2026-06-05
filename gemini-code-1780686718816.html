@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة إلى قلب مريم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5af19, #e12d53, #71001f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* التصميم الزجاجي المشترك */
+        .glass-panel {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            position: absolute; 
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            z-index: 2;
+        }
+
+        /* الصفحة النشطة */
+        .active-page {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            position: relative;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* تنسيق رسالة الصفحة الأولى */
+        p.message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #fce4ec;
+        }
+
+        /* تنسيق الرسالة الخاصة بمريم في الصفحة الأخيرة */
+        .special-message {
+            font-size: 1.5rem; /* حجم خط كبير */
+            font-weight: 900; /* خط عريض وغليظ جداً */
+            line-height: 1.9;
+            margin-bottom: 35px;
+            color: #ffffff;
+            text-shadow: 0 3px 10px rgba(255, 51, 102, 0.6); /* توهج رومانسي خلف الكلام */
+            
+            /* الأنيميشن الخاص بالرسالة */
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.6s; /* تأخير بسيط حتى تظهر الصفحة أولاً ثم تظهر الرسالة */
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* الأزرار */
+        .btn {
+            background: linear-gradient(45deg, #ff3366, #ff6699);
+            border: none;
+            padding: 12px 35px;
+            color: white;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 51, 102, 0.6);
+        }
+
+        /* --- تصميم لعبة الذاكرة --- */
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.2);
+            height: 90px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: transparent; 
+        }
+
+        .memory-card.flipped {
+            background: #ffffff;
+            color: #e12d53;
+            transform: rotateY(180deg);
+            cursor: default;
+        }
+
+        .memory-card.matched {
+            background: #4caf50;
+            color: white;
+            animation: pulse-match 0.5s;
+        }
+
+        @keyframes pulse-match {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* القلوب المتطايرة بالخلفية */
+        .heart-particle {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 1;
+            font-size: var(--size);
+            left: var(--left);
+            animation: floatUp var(--duration) linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: var(--opacity); }
+            90% { opacity: var(--opacity); }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-1" class="glass-panel active-page">
+        <h1>مرحباً أميرتي مريم ✨</h1>
+        <p class="message">
+            لدي مفاجأة صغيرة من أجلك، ولكن لكي تصلي إليها، عليكِ أولاً اجتياز هذا التحدي البسيط لتثبتي قوة ذاكرتك! 
+            هل أنتِ مستعدة؟
+        </p>
+        <button class="btn" onclick="goToPage('page-2')">ابدئي التحدي 💪</button>
+    </div>
+
+    <div id="page-2" class="glass-panel">
+        <h2>تطابق البطاقات 🧩</h2>
+        <p style="margin-bottom: 15px; color: #fce4ec;">ابحثي عن كل زوجين متطابقين لتخطي هذا المستوى.</p>
+        <div class="game-grid" id="game-board">
+            </div>
+    </div>
+
+    <div id="page-3" class="glass-panel">
+        <div style="font-size: 70px; margin-bottom: 20px; animation: pulse-match 1.5s infinite;">❤️</div>
+        <h1>نجحتِ يا بطلة! 🎉</h1>
+        
+        <p class="special-message">
+            الصراحه يا مريم من اول مره اتكلمنا فيها وانا مرتاحلك جداً، وده خلاني اعجب بيكي واحس اني مرتاح بجد معاكي. وكمان حنيتك عليا وزعلك عليا اسباب تخليني بجد متخلاش عنك.. ده غير انك جميله والله ومفيكيش غلطه! ربنا يخليكي ليا يا قلبي وميحرمنيش منك ابدا، والله ما هكسر قلبك او هسيبك او اي حاجه من دي والله.
+        </p>
+
+        <button class="btn" onclick="alert('بحبك جداً يا مريم! 🥰')">رسالة أخيرة 💌</button>
+    </div>
+
+    <script>
+        function goToPage(pageId) {
+            document.querySelectorAll('.glass-panel').forEach(panel => {
+                panel.classList.remove('active-page');
+            });
+            document.getElementById(pageId).classList.add('active-page');
+
+            if(pageId === 'page-3') {
+                setInterval(createHeart, 300);
+            }
+        }
+
+        const emojis = ['🧸', '💌', '🌹', '💖']; 
+        let gameCards = [...emojis, ...emojis]; 
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        gameCards.sort(() => Math.random() - 0.5);
+        const gameBoard = document.getElementById('game-board');
+
+        gameCards.forEach((emoji, index) => {
+            const card = document.createElement('div');
+            card.classList.add('memory-card');
+            card.dataset.emoji = emoji;
+            card.dataset.index = index;
+            card.innerHTML = emoji;
+            
+            card.addEventListener('click', flipCard);
+            gameBoard.appendChild(card);
+        });
+
+        function flipCard() {
+            if (flippedCards.length >= 2 || this.classList.contains('flipped') || this.classList.contains('matched')) {
+                return;
+            }
+
+            this.classList.add('flipped');
+            flippedCards.push(this);
+
+            if (flippedCards.length === 2) {
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                setTimeout(() => {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedPairs++;
+                    flippedCards = [];
+
+                    if (matchedPairs === emojis.length) {
+                        setTimeout(() => {
+                            goToPage('page-3'); 
+                        }, 1000);
+                    }
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            
+            const heartTypes = ['❤️', '💖', '💕', '💗', '💓'];
+            heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            const randomLeft = Math.random() * 100;
+            const randomSize = Math.random() * 15 + 15;
+            const randomDuration = Math.random() * 4 + 5;
+            const randomOpacity = Math.random() * 0.4 + 0.3;
+
+            heart.style.setProperty('--left', randomLeft + 'vw');
+            heart.style.setProperty('--size', randomSize + 'px');
+            heart.style.setProperty('--duration', randomDuration + 's');
+            heart.style.setProperty('--opacity', randomOpacity);
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, randomDuration * 1000);
+        }
+    </script>
+</body>
+</html>
